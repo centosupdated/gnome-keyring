@@ -7,7 +7,7 @@
 Summary: Framework for managing passwords and other secrets
 Name: gnome-keyring
 Version: 3.8.2
-Release: 7%{?dist}
+Release: 8%{?dist}
 License: GPLv2+ and LGPLv2+
 Group: System Environment/Libraries
 #VCS: git:git://git.gnome.org/gnome-keyring
@@ -18,8 +18,7 @@ Patch0: 0002-daemon-Add-gnome-keyring-daemon-manual-page.patch
 Patch1: 0001-Some-man-page-updates-for-gnome-keyring-daemon.patch
 Patch2: 0002-Add-a-man-page-for-the-gnome-keyring-tool.patch
 Patch3: 0003-Add-an-alias-man-page-for-gnome-keyring-3.patch
-Patch4: daemon-Exit-gnome-keyring-daemon-when-the-DBus-con.patch
-Patch5: 0001-pam-Fix-issue-with-changed-password-not-unlocking-ke.patch
+Patch4: 0001-pam-Fix-issue-with-changed-password-not-unlocking-ke.patch
 
 BuildRequires: glib2-devel >= %{glib2_version}
 BuildRequires: gcr-devel >= %{gcr_version}
@@ -68,7 +67,6 @@ automatically unlock the "login" keyring when the user logs in.
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
-%patch5 -p1
 
 autoreconf -i -f
 
@@ -131,6 +129,10 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null || :
 
 
 %changelog
+* Wed Apr 23 2014 Zeeshan Ali <zeenix@redhat.com> - 3.8.2-8
+- Remove patch 'daemon: Exit gnome-keyring-daemon when the DBus connection
+  closes' (related: rhbz#1030671).
+
 * Tue Mar 18 2014 Zeeshan Ali <zeenix@redhat.com> - 3.8.2-7
 - Fix issue with changed password not unlocking keyring (related: rhbz#1075715).
 
