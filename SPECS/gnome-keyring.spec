@@ -4,10 +4,12 @@
 %define gcrypt_version 1.2.2
 %define libtasn1_version 0.3.4
 
+%define _hardened_build 1
+
 Summary: Framework for managing passwords and other secrets
 Name: gnome-keyring
 Version: 3.8.2
-Release: 8%{?dist}
+Release: 10%{?dist}
 License: GPLv2+ and LGPLv2+
 Group: System Environment/Libraries
 #VCS: git:git://git.gnome.org/gnome-keyring
@@ -19,6 +21,7 @@ Patch1: 0001-Some-man-page-updates-for-gnome-keyring-daemon.patch
 Patch2: 0002-Add-a-man-page-for-the-gnome-keyring-tool.patch
 Patch3: 0003-Add-an-alias-man-page-for-gnome-keyring-3.patch
 Patch4: 0001-pam-Fix-issue-with-changed-password-not-unlocking-ke.patch
+Patch5: 0001-gkm-A-testing-reliability-fix.patch
 
 BuildRequires: glib2-devel >= %{glib2_version}
 BuildRequires: gcr-devel >= %{gcr_version}
@@ -67,6 +70,7 @@ automatically unlock the "login" keyring when the user logs in.
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
+%patch5 -p1
 
 autoreconf -i -f
 
@@ -79,7 +83,7 @@ autoreconf -i -f
 # avoid unneeded direct dependencies
 sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0 /g' libtool
 
-make %{?_smp_mflags}
+make %{?_smp_mflags} V=1
 
 %install
 make install DESTDIR=$RPM_BUILD_ROOT
@@ -129,6 +133,13 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null || :
 
 
 %changelog
+* Thu Sep 04 2014 David King <dking@redhat.com> - 3.8.2-10
+- Apply gkm timer test patch (#1118760)
+
+* Fri Aug 15 2014 David King <dking@redhat.com> - 3.8.2-9
+- Enable hardening flags (#1092550)
+- Improve reliability of gkm timer test (#1118760)
+
 * Wed Apr 23 2014 Zeeshan Ali <zeenix@redhat.com> - 3.8.2-8
 - Remove patch 'daemon: Exit gnome-keyring-daemon when the DBus connection
   closes' (related: rhbz#1030671).
